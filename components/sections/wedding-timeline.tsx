@@ -45,17 +45,17 @@ const timelineEvents: TimelineEvent[] = [
 
 export function WeddingTimeline() {
   return (
-    <Section id="wedding-timeline" className="relative overflow-hidden bg-[#FFFAEF]">
+    <Section id="wedding-timeline" className="relative overflow-hidden bg-[#F4F3F1]">
       {/* Background decorations similar to countdown */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#FFBD87]/20 via-[#FFBD87]/8 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#FFBD87]/20 via-[#FFBD87]/8 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFFAEF]/40 via-transparent to-[#FFFAEF]/40" />
-        <div className="absolute top-12 left-12 w-32 h-32 bg-[#FFBD87]/20 rounded-full blur-2xl opacity-80 animate-pulse" />
-        <div className="absolute top-20 right-20 w-24 h-24 bg-[#FFBD87]/15 rounded-full blur-xl opacity-70 animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute bottom-20 left-24 w-28 h-28 bg-[#FFBD87]/20 rounded-full blur-2xl opacity-70 animate-pulse" style={{ animationDelay: "2s" }} />
-        <div className="absolute bottom-24 right-16 w-24 h-24 bg-[#FFBD87]/15 rounded-full blur-xl opacity-60 animate-pulse" style={{ animationDelay: "0.5s" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#FFFAEF]/30 rounded-full blur-3xl opacity-70 animate-pulse" style={{ animationDelay: "1.5s" }} />
+        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#D9969F]/20 via-[#D9969F]/8 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#D9969F]/20 via-[#D9969F]/8 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F4F3F1]/40 via-transparent to-[#F4F3F1]/40" />
+        <div className="absolute top-12 left-12 w-32 h-32 bg-[#D9969F]/20 rounded-full blur-2xl opacity-80 animate-pulse" />
+        <div className="absolute top-20 right-20 w-24 h-24 bg-[#D9969F]/15 rounded-full blur-xl opacity-70 animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute bottom-20 left-24 w-28 h-28 bg-[#D9969F]/20 rounded-full blur-2xl opacity-70 animate-pulse" style={{ animationDelay: "2s" }} />
+        <div className="absolute bottom-24 right-16 w-24 h-24 bg-[#D9969F]/15 rounded-full blur-xl opacity-60 animate-pulse" style={{ animationDelay: "0.5s" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#F4F3F1]/30 rounded-full blur-3xl opacity-70 animate-pulse" style={{ animationDelay: "1.5s" }} />
         <div className="absolute bottom-0 left-0 z-0">
           <Image
             src="/decoration/corner-bottom-left-flower-removebg-preview.png"

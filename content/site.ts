@@ -1,147 +1,88 @@
 export const siteConfig = {
   couple: {
-    bride: "Julaine",
-    brideNickname: "Julaine",
-    groom: "Cristopher",
-    groomNickname: "Cristopher",
+    bride: "Rina",
+    brideNickname: "Rina",
+    groom: "Ryan",
+    groomNickname: "Ryan",
   },
   wedding: {
-    date: "December 28, 2025",
+    date: "May 16, 2026",
     time: "3:00 PM, PH Time",
-    venue: "Mount Costa Lamtang Road, Pugis La Trinidad, Benguet",
-    tagline: "are getting married!",
-    theme: "Spring Theme, Water Paint flowers (Garden wedding)",
-    motif: "Spring Theme, Water Paint flowers (Garden wedding)",
+    venue: "Minor Basilica & Diocesan Shrine Parish of St. Paul of the Cross, Marikina City",
+    tagline: "invite you to witness their sacred promise",
+    theme: "Romantic basilica wedding with heirloom garden details",
+    motif: "F4F3F1 • F1D1D4 • D9969F • 839772 • 364E3E",
   },
   details: {
     rsvp: {
-      deadline: "December 21, 2025",
+      deadline: "April 16, 2026",
     },
   },
   ceremony: {
-    location: "Mount Costa Lamtang Road, Pugis La Trinidad, Benguet",
-    venue: "Mount Costa",
-    date: "December 28, 2025",
-    day: "Sunday",
+    location: "SSS Village, Marikina City, Philippines",
+    venue: "Minor Basilica & Diocesan Shrine Parish of St. Paul of the Cross",
+    date: "May 16, 2026",
+    day: "Saturday",
     time: "3:00 PM, PH Time",
     entourageTime: "2:00 PM",
     guestsTime: "2:30 PM",
   },
   reception: {
-    location: "Mount Costa Lamtang Road, Pugis La Trinidad, Benguet",
-    venue: "Mount Costa",
-    date: "December 28, 2025",
+    location: "SSS Village, Marikina City, Philippines",
+    venue: "Basilica Courtyard Reception",
+    date: "May 16, 2026",
     time: "Reception to follow",
   },
   dressCode: {
-    theme: "Spring Theme, Water Paint flowers (Garden wedding)",
-    colors: ["#B76E79", "#F7E7CE", "#FFFFFF"],
+    theme: "Blush and sage formal wear",
+    colors: ["#F1D1D4", "#D9969F", "#839772", "#364E3E"],
     sponsors: {
-      ladies: "Modern Filipiniana",
-      gentlemen: "Barong"
+      ladies: "Muted blush or champagne Filipiniana",
+      gentlemen: "Classic barong or deep-green suit",
     },
     guests: {
-      ladies: "Long Gown/ cocktail dresses",
-      gentlemen: "Long Sleeves /Polo and Black slacks."
+      ladies: "Long dresses in blush, petal pink, or sage",
+      gentlemen: "Coat & tie or long sleeves in deep neutrals",
     },
-    note: "Please come in your best formal/semi-formal ensemble"
+    note: "Please keep to the palette and avoid wearing solid white."
   },
-  narrative: `Our story began in 2016, when a quiet admiration led him to reach me through his friend in the Rotaract Club,a simple gesture that laid the first brick of something meaningful.  Over the course of a year of patient and sincere courtship, we chose each other despite our opposite personalities and the challenges of a long-distance relationship, we discovered a love that didn't happen by chance but was built with intention, step by step, layer by layer.
+  narrative: `We first crossed paths inside the Basilica courtyard while volunteering for a parish outreach. Rina’s calm presence and Ryan’s steady humor kept drawing us back to each other, one mission Sunday at a time. Conversations that started over choir schedules soon flowed into late-night walks home, discovering how closely our dreams were intertwined.
 
-What began as a simple hello eventually turned into a journey of trust, growth, and steadfast devotion. A relationship tested by load, strengthened by trials, and grounded in faith, proving that the best structures are those built on solid foundations. Along the way, we learned that God wasn't just guiding our hearts. He was overseeing every detail like the ultimate Project Manager. He taught us patience in the waiting, strength in the distance, and grace in every season.
+Years of city commutes, career shifts, and answered prayers have formed a friendship that blossomed into a covenant-ready love. We learned to celebrate every win, hold space for the hard days, and anchor our relationship in faith when the road felt uncertain. Through it all, our families and community reminded us that the most beautiful stories are written with patience.
 
-In the grand blueprint of our story, this isn't the final chapter. This is the moment when the foundation is complete, the plans are approved, and we finally get to build the life we've only imagined. And if there's one thing we know for sure, it's that with God leading the project, this love is designed not just to stand but to last.`,
+May 16 marks more than a date—it is the day we gather everyone who has cheered us on to witness the promise we have been quietly preparing for. With hearts full of gratitude, we cannot wait to meet you at the Minor Basilica, celebrate under blush-and-sage blooms, and begin the next chapter as Mr. and Mrs.`,
   colors: {
-    primary: "#B76E79",
-    secondary: "#F7E7CE",
+    light: "#F4F3F1",
+    blush: "#F1D1D4",
+    rose: "#D9969F",
+    sage: "#839772",
+    pine: "#364E3E",
   },
   snapShare: {
-    googleDriveLink: "https://drive.google.com/drive/folders/1NXkwt_JCCXVdHgVZpB9n2uKRWVen9hZL?usp=sharing",
-    instructions: "Please scan this QR Code, create a folder with your name and upload the photos and videos you have taken during our wedding reception. We are delighted to see your snaps too!",
+    googleDriveLink: "",
+    instructions: "Capture the Mass, the courtyard joy, and the dancing! Once our shared album link is ready, we’ll invite you to upload every heartfelt snap so we can relive the celebration with you.",
+    hashtags: ["#RinaAndRyan2026", "#RinaRyanWedding"],
   },
 }
 
 export const entourage = [
-  // Best Man & Maid/Matron of Honor
-  { role: "Best Man", name: "Red Casallo" },
-  { role: "Matron of Honor", name: "Imeeliza Timpug" },
-
-  // Parents of the Bride
-  { role: "Father", name: "Jaime Balajadia (Uncle)", group: "kate-family" },
-  { role: "Mother", name: "Eloida Ricohermoso", group: "kate-family" },
-
-  // Parents of the Groom
-  { role: "Brother", name: "Perry Ticbaen (Brother)", group: "christian-family" },
-  { role: "Mother", name: "Felicitas Ticbaen", group: "christian-family" },
-
-  // Bridesmaids
-  { role: "Bridesmaid", name: "Thea Lynn Dela Cruz" },
-  { role: "Bridesmaid", name: "Keara Zane A Cariño" },
-  { role: "Bridesmaid", name: "Fidnah Gracia Padallan" },
-  { role: "Bridesmaid", name: "Lorna Ladisla" },
-  { role: "Bridesmaid", name: "Carla Vanessa Tabilin" },
-  { role: "Bridesmaid", name: "Romela Tolentino" },
-  { role: "Bridesmaid", name: "Emmalyn Lipio" },
-  { role: "Bridesmaid", name: "Carmen Pascual" },
-  { role: "Bridesmaid", name: "Ciddie Manota" },
-
-  // Groomsmen
-  { role: "Groomsman", name: "Noah Alcaria" },
-  { role: "Groomsman", name: "Jervin Garcia" },
-  { role: "Groomsman", name: "Myric Mateo" },
-  { role: "Groomsman", name: "Caughvan Faustino" },
-  { role: "Groomsman", name: "Jayson Torquiano" },
-  { role: "Groomsman", name: "Jendah Egino" },
-  { role: "Groomsman", name: "Vincent Saguinsin" },
-  { role: "Groomsman", name: "Frederick Manota" },
-  { role: "Groomsman", name: "Emerson Sulit" },
-
-  // Secondary Sponsors
-  // Candle Sponsors
-  { role: "Bridesmaid", name: "Romela Tolentino", group: "candle" },
-  // Veil Sponsors
-  { role: "Bridesmaid", name: "Carla Vanessa Tabilin", group: "veil" },
-  // Cord Sponsors
-  { role: "Bridesmaid", name: "Emmalyn Lipio", group: "cord" },
-
-  // Flower Girls and Little Bride
-  { role: "Flower Girl", name: "Kirsten Elija Leyson" },
-  { role: "Flower Girl", name: "Blake Juan" },
-  { role: "Flower Girl", name: "Reign Arastel Rivera" },
-  { role: "Little Bride", name: "Paige Yael Ticbaen" },
-
-  // Ring / Coin Bearers
-  { role: "Ring Bearer", name: "Khaleb Dwayne M. Beltran" },
-  { role: "Coin Bearer", name: "Lucas Rhaiden Beltran" },
-  { role: "Ring Bearer", name: "Dean James Ticbaen" },
+  { role: "Maid of Honor", name: "To be announced" },
+  { role: "Best Man", name: "To be announced" },
+  { role: "Principal Sponsor", name: "Awaiting confirmation", group: "sponsors" },
+  { role: "Parents of the Bride", name: "To follow", group: "family" },
+  { role: "Parents of the Groom", name: "To follow", group: "family" },
+  { role: "Bridesmaid", name: "TBA" },
+  { role: "Bridesmaid", name: "TBA" },
+  { role: "Bridesmaid", name: "TBA" },
+  { role: "Groomsman", name: "TBA" },
+  { role: "Groomsman", name: "TBA" },
+  { role: "Groomsman", name: "TBA" },
+  { role: "Flower Girl", name: "TBA" },
+  { role: "Ring Bearer", name: "TBA" },
+  { role: "Coin Bearer", name: "TBA" },
 ]
 
 export const principalSponsors = [
-  // Paired from provided Male and Female Sponsors (order-based)
-  { name: "Mr. Jony Balao", spouse: "Mrs. Conception Balao" },
-  { name: "Mr. Cresencio Francisco", spouse: "Dr. Editha Francisco" },
-  { name: "Mr. Aurelio Sab-it", spouse: "Mrs. Ester Sab-it" },
-  { name: "Mr. Pio McLiing", spouse: "Mrs. Edna Boloma" },
-  { name: "Mr. Fabian Dupiano", spouse: "Mrs. Mary Christine Dupiano" },
-  { name: "Mr. Roberto Dosdos", spouse: "Mrs. Angelica Dosdos" },
-  { name: "Mr. George Sacla", spouse: "Mrs. Minda De Bolt Sacla" },
-  { name: "Mr. Elmo Casallo", spouse: "Mrs. Nora Casallo" },
-  { name: "Engr. Jimmy Atayoc Sr", spouse: "Mrs. Mercedes Atayoc" },
-  { name: "Mr. Tomas Moyongan", spouse: "Mrs. Betty Moyongan" },
-  { name: "Mr. Roger Balantin", spouse: "Mrs. Delia Balantin" },
-  { name: "Honorable Mayor Roderick Awingan", spouse: "Mrs. ____ Awingan" },
-  { name: "Engr Roy Kepes", spouse: "Vice Gove MaryRose Kepes Fongwan" },
-  { name: "Mr. Bobos Nestor Fongwan", spouse: "Mrs. Marga Sison" },
-  { name: "Mr. Junvic Suguinsin", spouse: "Mrs. Lavenia Inson" },
-  { name: "Mr. Salino Dosdos Jr", spouse: "Mrs. Gina Guiang" },
-  { name: "Mr. Pampilo Balajadia", spouse: "Mrs. Angelica Balajadia" },
-  { name: "Mr. Alan M. Serduar", spouse: "Mrs. Oliva Serduar" },
-  { name: "Mr. Miguel Franco", spouse: "Mrs. Angela Balajadia" },
-  // Remaining Female Sponsors without paired male
-  { name: "Mrs. Carina C. Watanabe", spouse: "" },
-  { name: "Mrs. Cecile Palilio", spouse: "" },
-  { name: "Mrs. Nida Saguinsin", spouse: "" },
-  { name: "Mrs. Araceli Pitogo", spouse: "" },
-  { name: "Mrs. Alda Unidad", spouse: "" },
-  { name: "Mrs. Reine Bernadeth Bolanos", spouse: "" },
+  { name: "Confirmed list to follow", spouse: "" },
+  { name: "With love, our sponsors are finalizing", spouse: "" },
 ]

@@ -10,25 +10,25 @@ const greatVibes = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "-
 const imperialScript = Imperial_Script({ subsets: ["latin"], weight: "400", variable: "--font-imperial-script" })
 
 export const metadata: Metadata = {
-  title: "Julaine & Cristopher - Wedding Invitation",
+  title: "Rina & Ryan - Wedding Invitation",
   description:
-    "Celebrate the wedding of Julaine and Cristopher on December 28, 2025 at Mount Costa, Lamtang Road, Pugis, La Trinidad, Benguet. RSVP, explore their love story, view the gallery, and send your wishes.",
+    "Celebrate the wedding of Rina and Ryan on May 16, 2026 at the Minor Basilica & Diocesan Shrine Parish of St. Paul of the Cross in Marikina City. RSVP, explore their love story, view the gallery, and send your wishes.",
   keywords:
-    "Julaine Cristopher wedding, La Trinidad Benguet wedding, Mount Costa, garden wedding, spring theme wedding, RSVP, wedding gallery, message wall, love story, #JulaineAndCristopherWedding",
+    "Rina Ryan wedding, Marikina wedding, Minor Basilica St. Paul of the Cross, basilica wedding, blush and sage wedding, RSVP, wedding gallery, message wall, love story, #RinaAndRyan2026",
   authors: [
-    { name: "Julaine" },
-    { name: "Cristopher" },
+    { name: "Rina" },
+    { name: "Ryan" },
   ],
-  creator: "Julaine & Cristopher",
-  publisher: "Julaine & Cristopher",
+  creator: "Rina & Ryan",
+  publisher: "Rina & Ryan",
   formatDetection: {
     email: false,
     address: false,
     telephone: true,
   },
-  metadataBase: new URL("https://Julaine-and-Cristopher-invitation.vercel.app/"),
+  metadataBase: new URL("https://rina-and-ryan-invitation.vercel.app/"),
   alternates: {
-    canonical: "https://Julaine-and-Cristopher-invitation.vercel.app/",
+    canonical: "https://rina-and-ryan-invitation.vercel.app/",
   },
   icons: {
     icon: [
@@ -50,29 +50,29 @@ export const metadata: Metadata = {
   },
   manifest: "/favicon_io/site.webmanifest",
   openGraph: {
-    title: "Julaine & Cristopher Wedding | December 28, 2025",
+    title: "Rina & Ryan | May 16, 2026",
     description:
-      "Celebrate the union of Julaine & Cristopher on December 28, 2025 at Mount Costa, Lamtang Road, Pugis, La Trinidad, Benguet. Discover their love story, RSVP, view the gallery, and share your wishes!",
-    url: "https://Julaine-and-Cristopher-invitation.vercel.app/",
-    siteName: "Julaine and Cristopher Wedding",
+      "Celebrate the union of Rina & Ryan on May 16, 2026 at the Minor Basilica & Diocesan Shrine Parish of St. Paul of the Cross in Marikina City. Discover their love story, RSVP, view the gallery, and share your wishes!",
+    url: "https://rina-and-ryan-invitation.vercel.app/",
+    siteName: "Rina and Ryan Wedding",
     locale: "en_PH",
     type: "website",
     images: [
       {
-        url: "https://Julaine-and-Cristopher-invitation.vercel.app/desktop-background/couple (1).jpeg",
+        url: "https://rina-and-ryan-invitation.vercel.app/desktop-background/couple (1).jpeg",
         width: 1200,
         height: 630,
-        alt: "Julaine & Cristopher Wedding Invitation - December 28, 2025",
+        alt: "Rina & Ryan Wedding Invitation - May 16, 2026",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Julaine & Cristopher Wedding Invitation",
+    title: "Rina & Ryan Wedding Invitation",
     description:
-      "You're invited to the wedding of Julaine & Cristopher on December 28, 2025. RSVP, explore the gallery, and leave a message! #JulaineAndCristopherWedding",
-    images: ["https://Julaine-and-Cristopher-invitation.vercel.app/desktop-background/couple (1).jpeg"],
-    creator: "@julaineandcristopher",
+      "You're invited to the wedding of Rina & Ryan on May 16, 2026. RSVP, explore the gallery, and leave a message! #RinaAndRyan2026",
+    images: ["https://rina-and-ryan-invitation.vercel.app/desktop-background/couple (1).jpeg"],
+    creator: "@rinaandryan",
   },
   robots: {
     index: true,
@@ -92,38 +92,38 @@ export const metadata: Metadata = {
     "application/ld+json": JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Event",
-      name: "Julaine & Cristopher Wedding",
-      startDate: "2025-12-28T15:00:00+08:00",
-      endDate: "2025-12-28T22:00:00+08:00",
+      name: "Rina & Ryan Wedding",
+      startDate: "2026-05-16T15:00:00+08:00",
+      endDate: "2026-05-16T22:00:00+08:00",
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       location: [
         {
           "@type": "Place",
-          name: "Mount Costa",
+          name: "Minor Basilica & Diocesan Shrine Parish of St. Paul of the Cross",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Lamtang Road, Pugis",
-            addressLocality: "La Trinidad, Benguet",
+            streetAddress: "SSS Village",
+            addressLocality: "Marikina City",
             addressCountry: "PH",
           },
         },
       ],
-      image: ["https://Julaine-and-Cristopher-invitation.vercel.app/desktop-background/couple (1).jpeg"],
+      image: ["https://rina-and-ryan-invitation.vercel.app/desktop-background/couple (1).jpeg"],
       description:
-        "You're invited to the wedding of Julaine & Cristopher on December 28, 2025 at Mount Costa, La Trinidad, Benguet. RSVP, read their love story, view the gallery, and leave a message for the couple.",
+        "You're invited to the wedding of Rina & Ryan on May 16, 2026 at the Minor Basilica & Diocesan Shrine Parish of St. Paul of the Cross in Marikina City. RSVP, read their love story, view the gallery, and leave a message for the couple.",
       organizer: {
         "@type": "Person",
-        name: "Julaine & Cristopher",
+        name: "Rina & Ryan",
       },
       offers: {
         "@type": "Offer",
-        url: "https://Julaine-and-Cristopher-invitation.vercel.app/",
+        url: "https://rina-and-ryan-invitation.vercel.app/",
         availability: "https://schema.org/InStock",
         price: "0",
         priceCurrency: "PHP",
       },
-      eventHashtag: "#JulaineAndCristopherWedding",
+      eventHashtag: "#RinaAndRyan2026",
     }),
   },
 }
@@ -136,7 +136,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#B76E79" />
+        <meta name="theme-color" content="#364E3E" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

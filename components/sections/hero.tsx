@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react"
 import { motion } from "motion/react"
+import { siteConfig } from "@/content/site"
 
 const desktopImages = [
     "/mobile/couple (1).jpeg",
@@ -40,10 +41,34 @@ const mobileImages = [
 
 const SHOW_BUTTERFLIES = false
 
+type CountdownTime = {
+  days: number
+  hours: number
+  minutes: number
+  seconds: number
+}
+
 export function Hero() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [imagesLoaded, setImagesLoaded] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const [timeUntil, setTimeUntil] = useState<CountdownTime>({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  })
+  const ceremonyVenue = siteConfig.ceremony.venue
+  const ceremonyLocation = siteConfig.ceremony.location
+  const heroTagline = siteConfig.wedding.tagline
+  const announcementPalette = {
+    parchment: "#F4F3F1",
+    blush: "#F1D1D4",
+    rose: "#D9969F",
+    sage: "#839772",
+    pine: "#364E3E",
+  }
+  const targetDate = useMemo(() => new Date("2026-05-16T00:00:00"), [])
 
   // Detect screen size and update isMobile state
   useEffect(() => {
@@ -98,8 +123,41 @@ export function Hero() {
     return () => clearInterval(imageTimer)
   }, [imagesLoaded, backgroundImages])
 
+  useEffect(() => {
+    const updateCountdown = () => {
+      const now = new Date().getTime()
+      const distance = targetDate.getTime() - now
+
+      if (distance <= 0) {
+        setTimeUntil({ days: 0, hours: 0, minutes: 0, seconds: 0 })
+        return
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24))
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000)
+
+      setTimeUntil({ days, hours, minutes, seconds })
+    }
+
+    updateCountdown()
+    const timer = setInterval(updateCountdown, 1000)
+
+    return () => clearInterval(timer)
+  }, [targetDate])
+
+  useEffect(() => {
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+    }
+  }, [])
+
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#FFFAEF]">
+    <section id="home" className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#F4F3F1]">
       <div className="absolute inset-0 w-full h-full">
         {imagesLoaded && backgroundImages.map((image, index) => (
           <div
@@ -116,6 +174,13 @@ export function Hero() {
           />
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-[#fff1e0] via-[#fff1e0]/40 to-transparent" />
+        <div
+          className="absolute inset-0 z-10"
+          style={{
+            background: `radial-gradient(circle at top, ${announcementPalette.blush}AA, ${announcementPalette.pine}F2)`,
+            backdropFilter: "blur(8px)",
+          }}
+        />
       </div>
 
       {SHOW_BUTTERFLIES && (
@@ -195,27 +260,27 @@ export function Hero() {
                 <g className="butterfly-wing butterfly-wing-left">
                   <path
                     d="M 60 60 Q 35 50 25 35 Q 18 25 20 18 Q 25 10 32 15 Q 40 20 45 30 Q 52 45 60 60"
-                    fill="#FFBD87"
+                    fill="#D9969F"
                     opacity="0.95"
                   />
                   <path
                     d="M 60 60 Q 40 55 32 45 Q 28 38 30 32 Q 33 28 38 32 Q 43 36 48 45 Q 55 52 60 60"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.85"
                   />
                   <ellipse cx="35" cy="30" rx="8" ry="10" fill="#FFE5B4" opacity="0.7" />
                   <circle cx="38" cy="35" r="3" fill="#E6A27A" opacity="0.8" />
-                  <circle cx="30" cy="25" r="2" fill="#FCB8B5" opacity="0.9" />
+                  <circle cx="30" cy="25" r="2" fill="#F1D1D4" opacity="0.9" />
                   
                   {/* Lower left wing */}
                   <path
                     d="M 60 65 Q 45 72 35 80 Q 28 86 30 92 Q 35 98 42 93 Q 48 88 52 80 Q 57 72 60 65"
-                    fill="#FFBD87"
+                    fill="#D9969F"
                     opacity="0.9"
                   />
                   <path
                     d="M 60 65 Q 48 70 40 76 Q 36 80 38 84 Q 41 88 45 84 Q 49 80 54 74 Q 58 69 60 65"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.75"
                   />
                 </g>
@@ -224,27 +289,27 @@ export function Hero() {
                 <g className="butterfly-wing butterfly-wing-right">
                   <path
                     d="M 60 60 Q 85 50 95 35 Q 102 25 100 18 Q 95 10 88 15 Q 80 20 75 30 Q 68 45 60 60"
-                    fill="#FFBD87"
+                    fill="#D9969F"
                     opacity="0.95"
                   />
                   <path
                     d="M 60 60 Q 80 55 88 45 Q 92 38 90 32 Q 87 28 82 32 Q 77 36 72 45 Q 65 52 60 60"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.85"
                   />
                   <ellipse cx="85" cy="30" rx="8" ry="10" fill="#FFE5B4" opacity="0.7" />
                   <circle cx="82" cy="35" r="3" fill="#E6A27A" opacity="0.8" />
-                  <circle cx="90" cy="25" r="2" fill="#FCB8B5" opacity="0.9" />
+                  <circle cx="90" cy="25" r="2" fill="#F1D1D4" opacity="0.9" />
                   
                   {/* Lower right wing */}
                   <path
                     d="M 60 65 Q 75 72 85 80 Q 92 86 90 92 Q 85 98 78 93 Q 72 88 68 80 Q 63 72 60 65"
-                    fill="#FFBD87"
+                    fill="#D9969F"
                     opacity="0.9"
                   />
                   <path
                     d="M 60 65 Q 72 70 80 76 Q 84 80 82 84 Q 79 88 75 84 Q 71 80 66 74 Q 62 69 60 65"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.75"
                   />
                 </g>
@@ -309,16 +374,16 @@ export function Hero() {
                 <g className="butterfly-wing butterfly-wing-left">
                   <path
                     d="M 60 60 Q 38 52 28 38 Q 22 28 24 22 Q 28 15 35 20 Q 42 25 48 35 Q 55 48 60 60"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.95"
                   />
-                  <ellipse cx="38" cy="35" rx="9" ry="11" fill="#FFBD87" opacity="0.8" />
+                  <ellipse cx="38" cy="35" rx="9" ry="11" fill="#D9969F" opacity="0.8" />
                   <circle cx="35" cy="30" r="3" fill="#E6A27A" opacity="0.85" />
                   
                   {/* Lower left wing */}
                   <path
                     d="M 60 65 Q 47 70 38 78 Q 32 84 34 90 Q 38 95 44 90 Q 50 85 55 78 Q 58 71 60 65"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.9"
                   />
                 </g>
@@ -327,16 +392,16 @@ export function Hero() {
                 <g className="butterfly-wing butterfly-wing-right">
                   <path
                     d="M 60 60 Q 82 52 92 38 Q 98 28 96 22 Q 92 15 85 20 Q 78 25 72 35 Q 65 48 60 60"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.95"
                   />
-                  <ellipse cx="82" cy="35" rx="9" ry="11" fill="#FFBD87" opacity="0.8" />
+                  <ellipse cx="82" cy="35" rx="9" ry="11" fill="#D9969F" opacity="0.8" />
                   <circle cx="85" cy="30" r="3" fill="#E6A27A" opacity="0.85" />
                   
                   {/* Lower right wing */}
                   <path
                     d="M 60 65 Q 73 70 82 78 Q 88 84 86 90 Q 82 95 76 90 Q 70 85 65 78 Q 62 71 60 65"
-                    fill="#FCB8B5"
+                    fill="#F1D1D4"
                     opacity="0.9"
                   />
                 </g>
@@ -399,10 +464,10 @@ export function Hero() {
                 <g className="butterfly-wing butterfly-wing-left">
                   <path
                     d="M 60 60 Q 40 53 30 40 Q 24 30 26 24 Q 30 18 36 23 Q 43 28 50 38 Q 56 50 60 60"
-                    fill="#FFBD87"
+                    fill="#D9969F"
                     opacity="0.95"
                   />
-                  <ellipse cx="40" cy="38" rx="7" ry="9" fill="#FCB8B5" opacity="0.75" />
+                  <ellipse cx="40" cy="38" rx="7" ry="9" fill="#F1D1D4" opacity="0.75" />
                   <circle cx="37" cy="33" r="2.5" fill="#FFE5B4" opacity="0.8" />
                 </g>
 
@@ -410,10 +475,10 @@ export function Hero() {
                 <g className="butterfly-wing butterfly-wing-right">
                   <path
                     d="M 60 60 Q 80 53 90 40 Q 96 30 94 24 Q 90 18 84 23 Q 77 28 70 38 Q 64 50 60 60"
-                    fill="#FFBD87"
+                    fill="#D9969F"
                     opacity="0.95"
                   />
-                  <ellipse cx="80" cy="38" rx="7" ry="9" fill="#FCB8B5" opacity="0.75" />
+                  <ellipse cx="80" cy="38" rx="7" ry="9" fill="#F1D1D4" opacity="0.75" />
                   <circle cx="83" cy="33" r="2.5" fill="#FFE5B4" opacity="0.8" />
                 </g>
 
@@ -445,130 +510,115 @@ export function Hero() {
         />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 md:px-12 flex flex-col items-center justify-end min-h-screen pb-16 sm:pb-24 md:pb-32 lg:pb-48">
-        <div className="max-w-2xl text-center space-y-4 sm:space-y-6">
-          <div className="space-y-2 sm:space-y-3">
-            <h1
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-serif font-bold tracking-wide drop-shadow-2xl whitespace-nowrap"
-              style={{
-                color: '#FFFAEF',
-                textShadow: "0 0 20px rgba(255, 250, 239, 0.8), 0 0 40px rgba(252, 184, 181, 0.3), 0 8px 24px rgba(0,0,0,0.8)",
-                letterSpacing: "0.05em",
-              }}
-            >
-              Julaine
-            </h1>
-            <div className="h-1 w-16 sm:w-20 md:w-24 mx-auto bg-gradient-to-r from-transparent via-[#FFFAEF] to-transparent" />
-            <p
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl lavishly-yours-regular tracking-wide drop-shadow-2xl"
-              style={{
-                color: '#FFFAEF',
-                textShadow: "0 0 20px rgba(255, 250, 239, 0.5), 0 6px 12px rgba(0,0,0,0.6)",
-                letterSpacing: "0.08em",
-              }}
-            >
-              and
-            </p>
-            <h1
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-serif font-bold tracking-wide drop-shadow-2xl whitespace-nowrap"
-              style={{
-                color: '#FFFAEF',
-                textShadow: "0 0 20px rgba(255, 250, 239, 0.8), 0 0 40px rgba(252, 184, 181, 0.3), 0 8px 24px rgba(0,0,0,0.8)",
-                letterSpacing: "0.05em",
-              }}
-            >
-              Cristopher
-            </h1>
-          </div>
+      <div className="relative z-20 container mx-auto px-4 sm:px-6 md:px-12 flex flex-col items-center justify-center min-h-screen py-16 sm:py-24 md:py-32">
+        <div className="max-w-3xl text-center space-y-6 sm:space-y-8">
           <p
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl lavishly-yours-regular"
-            style={{
-              color: '#FFFAEF',
-              textShadow: "0 4px 12px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.6)",
-            }}
+            className="tracking-[0.25em] text-xs sm:text-sm uppercase font-semibold"
+            style={{ color: announcementPalette.rose }}
           >
-            are getting married!
+            BE EXCITED!
           </p>
-          <div className="space-y-1 sm:space-y-2">
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl font-serif font-semibold text-balance"
+            style={{ color: announcementPalette.parchment }}
+          >
+            A luminous love story is being lovingly crafted just for you.
+          </h1>
+          <p
+            className="text-base sm:text-lg md:text-xl leading-relaxed text-balance"
+            style={{ color: announcementPalette.parchment }}
+          >
+            {heroTagline}. Our full wedding invitation experience is blooming
+            behind the scenes—thank you for waiting with joyful hearts while we stitch together every romantic detail.
+          </p>
+          <div className="space-y-3 text-center">
+            <div className="relative inline-flex flex-col items-center gap-3 px-8 py-6 mx-auto">
+              <div className="absolute inset-0 rounded-full bg-white/5 blur-3xl border border-white/15" aria-hidden />
+              <div className="flex items-center gap-4 sm:gap-6 text-4xl sm:text-5xl font-serif font-semibold tracking-tight relative z-10">
+                <span
+                  className="drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+                  style={{
+                    color: announcementPalette.parchment,
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  Rina
+                </span>
+                <span
+                  className="text-base sm:text-lg font-light uppercase tracking-[0.6em]"
+                  style={{ color: announcementPalette.blush }}
+                  aria-hidden
+                >
+                  &amp;
+                </span>
+                <span
+                  className="drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+                  style={{
+                    color: announcementPalette.parchment,
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  Ryan
+                </span>
+              </div>
+              <div className="relative z-10 flex items-center gap-2 text-[0.6rem] sm:text-xs uppercase tracking-[0.5em] text-[rgba(241,209,212,0.9)]">
+                <span className="h-px w-6 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+                Twin Hearts
+                <span className="h-px w-6 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+              </div>
+            </div>
             <p
-              className="text-base sm:text-lg md:text-xl lg:text-2xl font-light"
-              style={{
-                color: '#FFFAEF',
-                textShadow: "0 4px 12px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.6)",
-              }}
+              className="text-sm sm:text-base font-light"
+              style={{ color: announcementPalette.parchment }}
             >
-              December 28, 2025 - 3:00 PM
+              May 16, 2026 · {ceremonyVenue}
             </p>
             <p
-              className="text-sm sm:text-base md:text-lg lg:text-xl font-light tracking-wide"
-              style={{
-                color: '#FFFAEF',
-                textShadow: "0 4px 12px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.6)",
-              }}
+              className="text-xs sm:text-sm font-light uppercase tracking-widest"
+              style={{ color: announcementPalette.parchment }}
             >
-              MOUNT COSTA
-            </p>
-            <p
-              className="text-xs sm:text-sm md:text-base lg:text-lg font-light"
-              style={{
-                color: '#FFFAEF',
-                textShadow: "0 4px 12px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.6)",
-              }}
-            >
-              Lamtang Road, Pugis, La Trinidad, Benguet
+              {ceremonyLocation}
             </p>
           </div>
-          <div className="pt-4 sm:pt-6 flex flex-row gap-3 sm:gap-4 justify-center items-center">
-            <a
-              href="#guest-list"
-              className="group inline-block px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 md:py-4.5 rounded-xl font-bold transition-all duration-300 uppercase tracking-wider text-sm sm:text-base whitespace-nowrap relative overflow-hidden border-2 border-transparent hover:border-[#FFFAEF]/60"
-              style={{
-                backgroundColor: "rgba(164, 187, 140, 0.95)",
-                color: '#FFFAEF',
-                boxShadow: "0 8px 24px rgba(164, 187, 140, 0.4), 0 4px 8px rgba(0,0,0,0.3)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#A4BB8C";
-                e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.boxShadow = "0 12px 32px rgba(164, 187, 140, 0.6), 0 6px 12px rgba(0,0,0,0.4)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "rgba(164, 187, 140, 0.95)";
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "0 8px 24px rgba(164, 187, 140, 0.4), 0 4px 8px rgba(0,0,0,0.3)";
-              }}
+          <div className="rounded-3xl border border-white/20 bg-white/10 backdrop-blur px-6 sm:px-10 py-6 sm:py-8 space-y-6">
+            <p
+              className="text-sm sm:text-base uppercase tracking-[0.4em] text-center font-medium"
+              style={{ color: announcementPalette.parchment }}
             >
-              <span className="relative z-10">RSVP</span>
-              <div 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -skew-x-12 group-hover:translate-x-full"
-                style={{ width: "50%", left: "-100%" }}
-              />
-            </a>
-            <a
-              href="#narrative"
-              className="group inline-block px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 md:py-4.5 rounded-xl font-bold transition-all duration-300 uppercase tracking-wider text-sm sm:text-base whitespace-nowrap relative overflow-hidden border-2 border-transparent hover:border-[#FFFAEF]/60"
-              style={{
-                backgroundColor: "rgba(252, 184, 181, 0.85)",
-                color: '#FFFAEF',
-                boxShadow: "0 8px 24px rgba(252, 184, 181, 0.4), 0 4px 8px rgba(0,0,0,0.3)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#FCB8B5";
-                e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.boxShadow = "0 12px 32px rgba(252, 184, 181, 0.6), 0 6px 12px rgba(0,0,0,0.4)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "rgba(252, 184, 181, 0.85)";
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "0 8px 24px rgba(252, 184, 181, 0.4), 0 4px 8px rgba(0,0,0,0.3)";
-              }}
+              Countdown to “I do”
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+              {[
+                { label: "Days", value: timeUntil.days },
+                { label: "Hours", value: timeUntil.hours },
+                { label: "Minutes", value: timeUntil.minutes },
+                { label: "Seconds", value: timeUntil.seconds },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-white/15 bg-[#364E3E]/60 px-3 py-4 flex flex-col items-center"
+                >
+                  <span
+                    className="text-3xl sm:text-4xl font-serif font-semibold"
+                    style={{ color: announcementPalette.parchment }}
+                  >
+                    {String(item.value).padStart(2, "0")}
+                  </span>
+                  <span
+                    className="text-xs uppercase tracking-[0.3em]"
+                    style={{ color: announcementPalette.blush }}
+                  >
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p
+              className="text-sm sm:text-base text-balance"
+              style={{ color: announcementPalette.parchment }}
             >
-              <span className="relative z-10">Our Story</span>
-              <div 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -skew-x-12 group-hover:translate-x-full"
-                style={{ width: "50%", left: "-100%" }}
-              />
-            </a>
+              Expect a breathtaking reveal of the full site soon—until then, keep the champagne on ice and hearts wide open.
+            </p>
           </div>
         </div>
       </div>

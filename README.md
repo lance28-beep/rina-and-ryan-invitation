@@ -134,7 +134,7 @@ For production, consider:
 ## Features in Detail
 
 ### Countdown Timer
-- Live countdown to December 3, 2025, 5:00 PM
+- Live countdown to May 16, 2026, 3:00 PM PH Time
 - Updates every second
 - Displays days, hours, minutes, and seconds
 

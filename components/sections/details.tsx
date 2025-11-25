@@ -7,15 +7,15 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 
 const sponsorPalette = [
-  { label: "beige", color: "#CDB592" },
-  { label: "caramel brown", color: "#C79C6F" },
-  { label: "champagne beige", color: "#F5E5CD" },
+  { label: "Soft Blush", color: "#F1D1D4" },
+  { label: "Rose Quartz", color: "#D9969F" },
+  { label: "Garden Sage", color: "#839772" },
 ]
 
 const guestPalette = [
-  { label: "Dusty Rose", color: "#FCB8B3" },
-  { label: "Light Green", color: "#CDE4C5" },
-  { label: "Light Orange", color: "#FFD9B5" },
+  { label: "Ivory Mist", color: "#F4F3F1" },
+  { label: "Petal Pink", color: "#F1D1D4" },
+  { label: "Deep Pine", color: "#364E3E" },
 ]
 
 export function Details() {
@@ -67,27 +67,27 @@ export function Details() {
   }
 
   return (
-    <Section id="details" className="relative bg-gradient-to-b from-[#FFFAEF] via-[#F7E7CE]/90 to-[#FFFAEF] py-10 sm:py-12 md:py-16 lg:py-20 overflow-hidden">
+    <Section id="details" className="relative bg-gradient-to-b from-[#F4F3F1] via-[#F1D1D4]/90 to-[#F4F3F1] py-10 sm:py-12 md:py-16 lg:py-20 overflow-hidden">
       {/* Enhanced background elements with motif colors */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Soft gradient overlays with motif colors */}
-        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#F7E7CE]/25 via-[#FFFAEF]/10 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#B76E79]/15 via-[#FCB8B5]/10 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#A4BB8C]/6 via-transparent to-[#A4BB8C]/6" />
+        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#F1D1D4]/25 via-[#F4F3F1]/10 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#D9969F]/15 via-[#F1D1D4]/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#839772]/6 via-transparent to-[#839772]/6" />
         
         {/* Floating decorative circles with motif colors */}
-        <div className="absolute top-10 left-10 w-32 h-32 bg-[#B76E79]/10 rounded-full blur-2xl animate-pulse" />
-        <div className="absolute top-20 right-16 w-24 h-24 bg-[#FFBD87]/12 rounded-full blur-xl animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute bottom-16 left-20 w-28 h-28 bg-[#A4BB8C]/12 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '2s' }} />
-        <div className="absolute bottom-24 right-12 w-20 h-20 bg-[#FCB8B5]/12 rounded-full blur-xl animate-pulse" style={{ animationDelay: '0.5s' }} />
-        <div className="absolute top-1/3 left-1/4 w-16 h-16 bg-[#FFBD87]/10 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1.5s' }} />
+        <div className="absolute top-10 left-10 w-32 h-32 bg-[#D9969F]/10 rounded-full blur-2xl animate-pulse" />
+        <div className="absolute top-20 right-16 w-24 h-24 bg-[#D9969F]/12 rounded-full blur-xl animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute bottom-16 left-20 w-28 h-28 bg-[#839772]/12 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '2s' }} />
+        <div className="absolute bottom-24 right-12 w-20 h-20 bg-[#F1D1D4]/12 rounded-full blur-xl animate-pulse" style={{ animationDelay: '0.5s' }} />
+        <div className="absolute top-1/3 left-1/4 w-16 h-16 bg-[#D9969F]/10 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1.5s' }} />
         
         {/* Corner decorations with available flower images */}
         <div className="absolute top-0 left-0 z-0 opacity-40">
-          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-br from-[#B76E79]/20 to-transparent rounded-br-full blur-xl"></div>
+          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-br from-[#D9969F]/20 to-transparent rounded-br-full blur-xl"></div>
         </div>
         <div className="absolute top-0 right-0 z-0 opacity-40">
-          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-bl from-[#FCB8B5]/20 to-transparent rounded-bl-full blur-xl"></div>
+          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-bl from-[#F1D1D4]/20 to-transparent rounded-bl-full blur-xl"></div>
         </div>
         <div className="absolute bottom-0 left-0 z-0">
           <Image
@@ -111,65 +111,65 @@ export function Details() {
         </div>
         
         {/* Decorative lines */}
-        <div className="absolute top-1/2 left-0 w-full h-px bg-[#B76E79]/15" />
+        <div className="absolute top-1/2 left-0 w-full h-px bg-[#D9969F]/15" />
       </div>
 
       {/* Header with motif colors */}
       <div className="relative z-10 text-center mb-8 sm:mb-10 md:mb-12 px-3 sm:px-4">
         {/* Decorative element above title */}
         <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
-          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#B76E79]/40" />
-          <div className="w-1.5 h-1.5 bg-[#FCB8B5]/70 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#FFBD87]/70 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#A4BB8C]/70 rounded-full" />
-          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#B76E79]/40" />
+          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#D9969F]/40" />
+          <div className="w-1.5 h-1.5 bg-[#F1D1D4]/70 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#D9969F]/70 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#839772]/70 rounded-full" />
+          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#D9969F]/40" />
         </div>
         
-        <h2 className="imperial-script-regular text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-[#B76E79] mb-2 sm:mb-3 md:mb-4 drop-shadow-lg">
+        <h2 className="imperial-script-regular text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-[#D9969F] mb-2 sm:mb-3 md:mb-4 drop-shadow-lg">
           Event Details
         </h2>
         
-        <p className="text-xs sm:text-sm md:text-base lg:text-lg text-[#B76E79]/85 font-light max-w-xl mx-auto leading-relaxed px-2">
+        <p className="text-xs sm:text-sm md:text-base lg:text-lg text-[#D9969F]/85 font-light max-w-xl mx-auto leading-relaxed px-2">
           Everything you need to know about our special day
         </p>
         
         {/* Decorative element below subtitle */}
         <div className="flex items-center justify-center gap-2 mt-3 sm:mt-4">
-          <div className="w-1.5 h-1.5 bg-[#FCB8B5]/70 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#FFBD87]/70 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#A4BB8C]/70 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#F1D1D4]/70 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#D9969F]/70 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#839772]/70 rounded-full" />
         </div>
       </div>
 
       {/* Combined Ceremony & Reception */}
       <div className="relative z-10 mb-6 sm:mb-8 max-w-4xl mx-auto px-4 sm:px-6">
         <div 
-          className="bg-[#F7E7CE]/95 backdrop-blur-md rounded-xl p-3 sm:p-4 shadow-[0_8px_32px_rgba(183,110,121,0.12)] border-2 border-[#B76E79]/40 hover:border-[#B76E79]/60 hover:shadow-lg transition-all duration-300 group relative overflow-hidden"
+          className="bg-[#F1D1D4]/95 backdrop-blur-md rounded-xl p-3 sm:p-4 shadow-[0_8px_32px_rgba(183,110,121,0.12)] border-2 border-[#D9969F]/40 hover:border-[#D9969F]/60 hover:shadow-lg transition-all duration-300 group relative overflow-hidden"
           onMouseEnter={() => setHoveredCard('venue')}
           onMouseLeave={() => setHoveredCard(null)}
         >
           {/* Decorative corner accents */}
-          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#FCB8B5]/40 rounded-tl-lg" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#FCB8B5]/40 rounded-tr-lg" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#FCB8B5]/40 rounded-bl-lg" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#FCB8B5]/40 rounded-br-lg" />
+          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#F1D1D4]/40 rounded-tl-lg" />
+          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#F1D1D4]/40 rounded-tr-lg" />
+          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#F1D1D4]/40 rounded-bl-lg" />
+          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#F1D1D4]/40 rounded-br-lg" />
           
           {/* Header with Icons */}
           <div className="flex items-center justify-center gap-2 mb-3 relative z-10">
-            <div className={`bg-gradient-to-br from-[#B76E79]/30 via-[#FCB8B5]/20 to-[#B76E79]/30 p-1.5 rounded-lg transition-all duration-300 shadow-md ${hoveredCard === 'venue' ? 'scale-110' : ''}`}>
-              <Heart className="w-3.5 h-3.5 text-[#B76E79]" fill="#FCB8B5" />
+            <div className={`bg-gradient-to-br from-[#D9969F]/30 via-[#F1D1D4]/20 to-[#D9969F]/30 p-1.5 rounded-lg transition-all duration-300 shadow-md ${hoveredCard === 'venue' ? 'scale-110' : ''}`}>
+              <Heart className="w-3.5 h-3.5 text-[#D9969F]" fill="#F1D1D4" />
             </div>
-            <h3 className="text-base sm:text-lg font-bold text-[#B76E79]">Ceremony & Reception</h3>
-            <div className={`bg-gradient-to-br from-[#A4BB8C]/30 via-[#FFBD87]/20 to-[#A4BB8C]/30 p-1.5 rounded-lg transition-all duration-300 shadow-md ${hoveredCard === 'venue' ? 'scale-110' : ''}`}>
-              <Utensils className="w-3.5 h-3.5 text-[#A4BB8C]" />
+            <h3 className="text-base sm:text-lg font-bold text-[#D9969F]">Ceremony & Reception</h3>
+            <div className={`bg-gradient-to-br from-[#839772]/30 via-[#D9969F]/20 to-[#839772]/30 p-1.5 rounded-lg transition-all duration-300 shadow-md ${hoveredCard === 'venue' ? 'scale-110' : ''}`}>
+              <Utensils className="w-3.5 h-3.5 text-[#839772]" />
             </div>
           </div>
 
           {/* Venue Info */}
           <div className="space-y-1.5 mb-3 relative z-10 text-center">
-            <p className="text-sm sm:text-base font-semibold text-[#B76E79]">{siteConfig.ceremony.venue}</p>
-            <p className="text-xs text-[#B76E79]/80">{siteConfig.ceremony.location.split(',')[1]?.trim() || siteConfig.ceremony.location.split(',')[0]?.trim()}, {siteConfig.ceremony.location.split(',')[2]?.trim() || ''}</p>
-            <div className="flex items-center justify-center gap-1.5 text-xs text-[#B76E79]">
+            <p className="text-sm sm:text-base font-semibold text-[#D9969F]">{siteConfig.ceremony.venue}</p>
+            <p className="text-xs text-[#D9969F]/80">{siteConfig.ceremony.location.split(',')[1]?.trim() || siteConfig.ceremony.location.split(',')[0]?.trim()}, {siteConfig.ceremony.location.split(',')[2]?.trim() || ''}</p>
+            <div className="flex items-center justify-center gap-1.5 text-xs text-[#D9969F]">
               <Clock className="w-3 h-3 flex-shrink-0" />
               <span>{siteConfig.ceremony.date} at 3:00 PM, PH Time</span>
             </div>
@@ -177,7 +177,7 @@ export function Details() {
           
           {/* Venue Image */}
           <div className="mb-3">
-            <div className="relative w-full h-32 sm:h-40 rounded-lg overflow-hidden shadow-lg border-2 border-[#B76E79]/30">
+            <div className="relative w-full h-32 sm:h-40 rounded-lg overflow-hidden shadow-lg border-2 border-[#D9969F]/30">
               <Image
                 src="/Details/MountCosta.png"
                 alt={siteConfig.ceremony.location}
@@ -193,12 +193,12 @@ export function Details() {
             <button
               onClick={() => openInMaps(ceremonyMapsLink)}
               className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg font-semibold text-xs transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 shadow-md text-white"
-              style={{ backgroundColor: "#B76E79" }}
+              style={{ backgroundColor: "#D9969F" }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = "rgba(183, 110, 121, 0.9)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "#B76E79";
+                e.currentTarget.style.backgroundColor = "#D9969F";
               }}
             >
               <Navigation className="w-3.5 h-3.5" />
@@ -206,7 +206,7 @@ export function Details() {
             </button>
             <button
               onClick={() => copyToClipboard(siteConfig.ceremony.location, 'venue')}
-              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-[#F7E7CE] border-2 border-[#B76E79]/40 rounded-lg font-semibold text-xs transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 shadow-md hover:bg-[#F7E7CE]/90 text-[#B76E79]"
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-[#F1D1D4] border-2 border-[#D9969F]/40 rounded-lg font-semibold text-xs transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 shadow-md hover:bg-[#F1D1D4]/90 text-[#D9969F]"
             >
               {copiedItems.has('venue') ? (
                 <>
@@ -227,33 +227,33 @@ export function Details() {
       {/* Additional Information - Compact for mobile */}
       <div className="relative z-10 mb-6 sm:mb-8 max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-4 sm:mb-6">
-          <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2 text-[#B76E79]">Important Information</h3>
-          <p className="text-xs text-[#B76E79]/80">Everything you need to know</p>
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2 text-[#D9969F]">Important Information</h3>
+          <p className="text-xs text-[#D9969F]/80">Everything you need to know</p>
         </div>
 
         <div className="space-y-3 sm:space-y-4">
           {/* Attire - Compact Design */}
-          <div className="bg-[#F7E7CE]/95 backdrop-blur-md rounded-xl p-3 sm:p-4 border-2 border-[#B76E79]/40 hover:border-[#B76E79]/60 hover:shadow-lg transition-all duration-300 group relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ backgroundColor: '#FCB8B5', opacity: 0.15 }} />
+          <div className="bg-[#F1D1D4]/95 backdrop-blur-md rounded-xl p-3 sm:p-4 border-2 border-[#D9969F]/40 hover:border-[#D9969F]/60 hover:shadow-lg transition-all duration-300 group relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ backgroundColor: '#F1D1D4', opacity: 0.15 }} />
             
             {/* Header */}
             <div className="flex items-center justify-center gap-2 mb-3 relative z-10">
-              <div className="p-1.5 rounded-full shadow-md" style={{ backgroundColor: '#B76E79', opacity: 0.3 }}>
-                <Shirt className="w-3.5 h-3.5 text-[#B76E79]" />
+              <div className="p-1.5 rounded-full shadow-md" style={{ backgroundColor: '#D9969F', opacity: 0.3 }}>
+                <Shirt className="w-3.5 h-3.5 text-[#D9969F]" />
               </div>
-              <h4 className="font-bold text-sm sm:text-base text-[#B76E79]">Attire</h4>
+              <h4 className="font-bold text-sm sm:text-base text-[#D9969F]">Attire</h4>
             </div>
             
             {/* Theme Badge */}
             <div className="mb-3 text-center relative z-10">
-              <span className="text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full text-white shadow-md inline-block" style={{ backgroundColor: '#B76E79' }}>
+              <span className="text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full text-white shadow-md inline-block" style={{ backgroundColor: '#D9969F' }}>
                 Spring Theme - Garden Wedding
               </span>
             </div>
 
             {/* Color Palette - Small Circles */}
             <div className="mb-3 relative z-10">
-              <p className="text-[10px] sm:text-xs text-center mb-2 text-[#B76E79]/90">We encourage our guests to wear this color palette</p>
+              <p className="text-[10px] sm:text-xs text-center mb-2 text-[#D9969F]/90">We encourage our guests to wear this color palette</p>
               <div className="flex gap-3 justify-center items-center">
               </div>
             </div>
@@ -274,14 +274,14 @@ export function Details() {
             {/* Guest Palette */}
             <div className="relative z-10 mb-3 rounded-xl border border-[#FCB8B3]/40 bg-white/85 p-3 shadow-sm">
               <div className="flex items-center justify-between mb-2 flex-wrap gap-1">
-                <p className="text-[10px] sm:text-xs font-semibold text-[#B76E79] uppercase tracking-wide">Palette for Guests</p>
-                <span className="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full bg-[#FCB8B3]/30 text-[#B76E79] font-medium">Theme: Spring</span>
+                <p className="text-[10px] sm:text-xs font-semibold text-[#D9969F] uppercase tracking-wide">Palette for Guests</p>
+                <span className="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full bg-[#FCB8B3]/30 text-[#D9969F] font-medium">Theme: Spring</span>
               </div>
               <div className="flex flex-wrap gap-4 justify-center">
                 {guestPalette.map((swatch) => (
                   <div key={swatch.label} className="flex flex-col items-center gap-1">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white shadow-md" style={{ backgroundColor: swatch.color }} />
-                    <span className="text-[9px] sm:text-[10px] text-[#B76E79]/80 font-medium">{swatch.label}</span>
+                    <span className="text-[9px] sm:text-[10px] text-[#D9969F]/80 font-medium">{swatch.label}</span>
                   </div>
                 ))}
               </div>
@@ -290,58 +290,58 @@ export function Details() {
             {/* Attire Details - Compact */}
             <div className="space-y-2 relative z-10">
               {/* Gentlemen */}
-              <div className="rounded-lg p-2 border border-[#FFBD87]/50 bg-white/80">
-                <p className="text-[10px] sm:text-xs font-semibold mb-1 text-[#B76E79]">Gentlemen</p>
-                <p className="text-[10px] text-[#B76E79]/80">Long Sleeves or Suits & Slacks</p>
-                <p className="text-[9px] text-[#B76E79]/70 italic">Ties not required</p>
+              <div className="rounded-lg p-2 border border-[#D9969F]/50 bg-white/80">
+                <p className="text-[10px] sm:text-xs font-semibold mb-1 text-[#D9969F]">Gentlemen</p>
+                <p className="text-[10px] text-[#D9969F]/80">Long Sleeves or Suits & Slacks</p>
+                <p className="text-[9px] text-[#D9969F]/70 italic">Ties not required</p>
               </div>
 
               {/* Ladies */}
-              <div className="rounded-lg p-2 border border-[#FCB8B5]/50 bg-white/80">
-                <p className="text-[10px] sm:text-xs font-semibold mb-1 text-[#B76E79]">Ladies</p>
-                <p className="text-[10px] text-[#B76E79]/80">Long Cocktail Dress (Satin, Floral, Textures)</p>
-                <p className="text-[10px] text-[#B76E79]/80">Heels suitable for outdoor terrain</p>
-                <p className="text-[9px] font-medium px-1.5 py-0.5 rounded text-white shadow-sm mt-1 inline-block" style={{ backgroundColor: '#B76E79' }}>⚠️ No white dress</p>
+              <div className="rounded-lg p-2 border border-[#F1D1D4]/50 bg-white/80">
+                <p className="text-[10px] sm:text-xs font-semibold mb-1 text-[#D9969F]">Ladies</p>
+                <p className="text-[10px] text-[#D9969F]/80">Long Cocktail Dress (Satin, Floral, Textures)</p>
+                <p className="text-[10px] text-[#D9969F]/80">Heels suitable for outdoor terrain</p>
+                <p className="text-[9px] font-medium px-1.5 py-0.5 rounded text-white shadow-sm mt-1 inline-block" style={{ backgroundColor: '#D9969F' }}>⚠️ No white dress</p>
               </div>
 
               {/* Adults Only */}
-              <div className="rounded-lg p-2 border border-[#A4BB8C]/50 bg-white/90 text-center">
+              <div className="rounded-lg p-2 border border-[#839772]/50 bg-white/90 text-center">
                 <div className="flex items-center justify-center gap-1.5 mb-0.5">
-                  <Users className="w-3 h-3 text-[#A4BB8C]" />
-                  <p className="text-[10px] sm:text-xs font-semibold text-[#B76E79]">Adults Only Gathering</p>
+                  <Users className="w-3 h-3 text-[#839772]" />
+                  <p className="text-[10px] sm:text-xs font-semibold text-[#D9969F]">Adults Only Gathering</p>
                 </div>
-                <p className="text-[9px] text-[#B76E79]/70">To celebrate with us</p>
+                <p className="text-[9px] text-[#D9969F]/70">To celebrate with us</p>
               </div>
             </div>
 
             {/* Other Details */}
             <div className="mt-2.5 text-center relative z-10">
-              <p className="text-[9px] sm:text-[10px] italic text-[#B76E79]/60">Other details to follow</p>
+              <p className="text-[9px] sm:text-[10px] italic text-[#D9969F]/60">Other details to follow</p>
             </div>
           </div>
 
           {/* Travel & Parking - Compact */}
-          <div className="bg-[#F7E7CE]/95 backdrop-blur-md rounded-xl p-3 sm:p-4 border-2 border-[#FFBD87]/40 hover:border-[#FFBD87]/60 hover:shadow-lg transition-all duration-300 group relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ backgroundColor: '#FFBD87', opacity: 0.1 }} />
+          <div className="bg-[#F1D1D4]/95 backdrop-blur-md rounded-xl p-3 sm:p-4 border-2 border-[#D9969F]/40 hover:border-[#D9969F]/60 hover:shadow-lg transition-all duration-300 group relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ backgroundColor: '#D9969F', opacity: 0.1 }} />
             
             {/* Header */}
             <div className="flex items-center justify-center gap-2 mb-3 relative z-10">
-              <div className="p-1.5 rounded-full shadow-md" style={{ backgroundColor: '#FFBD87', opacity: 0.3 }}>
-                <Car className="w-3.5 h-3.5 text-[#FFBD87]" />
+              <div className="p-1.5 rounded-full shadow-md" style={{ backgroundColor: '#D9969F', opacity: 0.3 }}>
+                <Car className="w-3.5 h-3.5 text-[#D9969F]" />
               </div>
-              <h4 className="font-bold text-sm sm:text-base text-[#B76E79]">Parking & Travel</h4>
+              <h4 className="font-bold text-sm sm:text-base text-[#D9969F]">Parking & Travel</h4>
             </div>
             
             <div className="space-y-2 relative z-10">
               {/* Parking */}
-              <div className="bg-white/80 rounded-lg p-2 border border-[#FFBD87]/50 shadow-sm">
+              <div className="bg-white/80 rounded-lg p-2 border border-[#D9969F]/50 shadow-sm">
                 <div className="flex items-start gap-2">
-                  <div className="p-1 rounded-full mt-0.5" style={{ backgroundColor: '#FFBD87', opacity: 0.2 }}>
-                    <Car className="w-2.5 h-2.5 text-[#FFBD87]" />
+                  <div className="p-1 rounded-full mt-0.5" style={{ backgroundColor: '#D9969F', opacity: 0.2 }}>
+                    <Car className="w-2.5 h-2.5 text-[#D9969F]" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[10px] sm:text-xs font-semibold mb-0.5 text-[#B76E79]">Parking Available</p>
-                    <p className="text-[10px] leading-relaxed text-[#B76E79]/80">
+                    <p className="text-[10px] sm:text-xs font-semibold mb-0.5 text-[#D9969F]">Parking Available</p>
+                    <p className="text-[10px] leading-relaxed text-[#D9969F]/80">
                       Ample parking at venue. Arrive 15-20 min early.
                     </p>
                   </div>
@@ -349,14 +349,14 @@ export function Details() {
               </div>
 
               {/* Transportation */}
-              <div className="bg-white/80 rounded-lg p-2 border border-[#FFBD87]/50 shadow-sm">
+              <div className="bg-white/80 rounded-lg p-2 border border-[#D9969F]/50 shadow-sm">
                 <div className="flex items-start gap-2">
-                  <div className="p-1 rounded-full mt-0.5" style={{ backgroundColor: '#FFBD87', opacity: 0.2 }}>
-                    <Navigation className="w-2.5 h-2.5 text-[#FFBD87]" />
+                  <div className="p-1 rounded-full mt-0.5" style={{ backgroundColor: '#D9969F', opacity: 0.2 }}>
+                    <Navigation className="w-2.5 h-2.5 text-[#D9969F]" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[10px] sm:text-xs font-semibold mb-0.5 text-[#B76E79]">Transportation</p>
-                    <p className="text-[10px] leading-relaxed text-[#B76E79]/80">
+                    <p className="text-[10px] sm:text-xs font-semibold mb-0.5 text-[#D9969F]">Transportation</p>
+                    <p className="text-[10px] leading-relaxed text-[#D9969F]/80">
                       Taxis, Grab, and private vehicles welcome.
                     </p>
                   </div>
@@ -364,11 +364,11 @@ export function Details() {
               </div>
 
               {/* Tips */}
-              <div className="bg-white/90 rounded-lg p-2 border border-[#FFBD87]/50">
-                <p className="text-[10px] sm:text-xs font-semibold mb-1 flex items-center gap-1 text-[#B76E79]">
+              <div className="bg-white/90 rounded-lg p-2 border border-[#D9969F]/50">
+                <p className="text-[10px] sm:text-xs font-semibold mb-1 flex items-center gap-1 text-[#D9969F]">
                   <span>📍</span> Quick Tips
                 </p>
-                <ul className="text-[9px] sm:text-[10px] space-y-0.5 text-[#B76E79]/80">
+                <ul className="text-[9px] sm:text-[10px] space-y-0.5 text-[#D9969F]/80">
                   <li className="flex items-start gap-1">
                     <span className="mt-0.5">•</span>
                     <span>Plan route ahead to avoid delays</span>

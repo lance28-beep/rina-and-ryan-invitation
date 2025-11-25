@@ -5,9 +5,10 @@ import NextImage from "next/image"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 import { Section } from "@/components/section"
 import { motion } from "motion/react"
+import { siteConfig } from "@/content/site"
 // Removed circular gallery in favor of a responsive masonry layout
 
-const galleryHashtag = "#Jules&CrisNuptial"
+const galleryHashtag = siteConfig.snapShare?.hashtags?.[0] ?? "#RinaAndRyan2026"
 
 const galleryItems = [
   { image: "/mobile-background/couple (1).jpg", text: " " },   
@@ -104,29 +105,29 @@ export function Gallery() {
   return (
     <Section
       id="gallery"
-      className="relative bg-gradient-to-b from-[#FFFAEF] via-[#F7E7CE]/90 to-[#FFFAEF] py-10 sm:py-12 md:py-16 lg:py-20 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#F4F3F1] via-[#F1D1D4]/90 to-[#F4F3F1] py-10 sm:py-12 md:py-16 lg:py-20 overflow-hidden"
     >
       {/* Background elements with motif colors */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Soft gradient overlays with motif colors */}
-        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#F7E7CE]/30 via-[#FFFAEF]/15 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#B76E79]/20 via-[#FCB8B5]/15 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#A4BB8C]/8 via-transparent to-[#A4BB8C]/8" />
+        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#F1D1D4]/30 via-[#F4F3F1]/15 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#D9969F]/20 via-[#F1D1D4]/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#839772]/8 via-transparent to-[#839772]/8" />
 
         {/* Floating decorative circles with motif colors */}
-        <div className="absolute top-6 left-8 w-32 h-32 bg-[#B76E79]/12 rounded-full blur-2xl animate-pulse" />
-        <div className="absolute top-16 right-12 w-24 h-24 bg-[#FCB8B5]/15 rounded-full blur-xl animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute bottom-20 left-16 w-28 h-28 bg-[#A4BB8C]/12 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "2s" }} />
-        <div className="absolute bottom-10 right-10 w-20 h-20 bg-[#F7E7CE]/20 rounded-full blur-xl animate-pulse" style={{ animationDelay: "0.5s" }} />
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-[#B76E79]/10 rounded-full blur-lg animate-pulse" style={{ animationDelay: "1.5s" }} />
-        <div className="absolute bottom-1/3 right-1/4 w-18 h-18 bg-[#FCB8B5]/12 rounded-full blur-lg animate-pulse" style={{ animationDelay: "0.8s" }} />
+        <div className="absolute top-6 left-8 w-32 h-32 bg-[#D9969F]/12 rounded-full blur-2xl animate-pulse" />
+        <div className="absolute top-16 right-12 w-24 h-24 bg-[#F1D1D4]/15 rounded-full blur-xl animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute bottom-20 left-16 w-28 h-28 bg-[#839772]/12 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "2s" }} />
+        <div className="absolute bottom-10 right-10 w-20 h-20 bg-[#F1D1D4]/20 rounded-full blur-xl animate-pulse" style={{ animationDelay: "0.5s" }} />
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-[#D9969F]/10 rounded-full blur-lg animate-pulse" style={{ animationDelay: "1.5s" }} />
+        <div className="absolute bottom-1/3 right-1/4 w-18 h-18 bg-[#F1D1D4]/12 rounded-full blur-lg animate-pulse" style={{ animationDelay: "0.8s" }} />
 
         {/* Corner decorations with available flower images */}
         <div className="absolute top-0 left-0 z-0 opacity-50">
-          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-br from-[#B76E79]/20 to-transparent rounded-br-full blur-xl"></div>
+          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-br from-[#D9969F]/20 to-transparent rounded-br-full blur-xl"></div>
         </div>
         <div className="absolute top-0 right-0 z-0 opacity-50">
-          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-bl from-[#FCB8B5]/20 to-transparent rounded-bl-full blur-xl"></div>
+          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-bl from-[#F1D1D4]/20 to-transparent rounded-bl-full blur-xl"></div>
         </div>
         <div className="absolute bottom-0 left-0 z-0">
           <NextImage
@@ -152,27 +153,27 @@ export function Gallery() {
 
       {/* Header */}
       <div className="relative z-10 text-center mb-8 sm:mb-10 md:mb-12 px-4">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#B76E79] mb-3 sm:mb-4 drop-shadow-md">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#D9969F] mb-3 sm:mb-4 drop-shadow-md">
           Our Moments
         </h2>
         
-        <p className="text-xs sm:text-sm md:text-base text-[#B76E79]/80 font-light max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm md:text-base text-[#D9969F]/80 font-light max-w-xl mx-auto leading-relaxed">
           Every moment, a treasured memory made eternal
         </p>
 
         <div className="mt-4 flex flex-col items-center gap-2">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 text-[#B76E79] text-sm sm:text-base font-semibold shadow-md border border-[#B76E79]/20">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 text-[#D9969F] text-sm sm:text-base font-semibold shadow-md border border-[#D9969F]/20">
             {galleryHashtag}
           </span>
-          <p className="text-[10px] sm:text-xs md:text-sm text-[#B76E79]/70 font-light">
+          <p className="text-[10px] sm:text-xs md:text-sm text-[#D9969F]/70 font-light">
             Share your snaps with this hashtag to appear in our gallery.
           </p>
         </div>
 
         <div className="flex items-center justify-center gap-2 mt-4">
-          <div className="w-8 sm:w-12 h-px bg-gradient-to-r from-transparent via-[#B76E79]/50 to-[#FCB8B5]/40" />
+          <div className="w-8 sm:w-12 h-px bg-gradient-to-r from-transparent via-[#D9969F]/50 to-[#F1D1D4]/40" />
           <motion.div
-            className="w-1.5 h-1.5 rounded-full bg-[#B76E79]/70"
+            className="w-1.5 h-1.5 rounded-full bg-[#D9969F]/70"
             animate={{
               scale: [1, 1.3, 1],
               opacity: [0.7, 1, 0.7],
@@ -183,7 +184,7 @@ export function Gallery() {
               ease: "easeInOut",
             }}
           />
-          <div className="w-8 sm:w-12 h-px bg-gradient-to-l from-transparent via-[#B76E79]/50 to-[#FCB8B5]/40" />
+          <div className="w-8 sm:w-12 h-px bg-gradient-to-l from-transparent via-[#D9969F]/50 to-[#F1D1D4]/40" />
         </div>
       </div>
 
@@ -193,7 +194,7 @@ export function Gallery() {
           <div className="max-w-5xl w-full">
             {isLoading ? (
               <div className="flex items-center justify-center h-48 sm:h-60 md:h-72">
-                <div className="w-10 h-10 border-[3px] border-[#F7E7CE]/40 border-t-[#B76E79] rounded-full animate-spin" />
+                <div className="w-10 h-10 border-[3px] border-[#F1D1D4]/40 border-t-[#D9969F] rounded-full animate-spin" />
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4.5">
@@ -201,7 +202,7 @@ export function Gallery() {
                   <motion.button
                     key={item.image + index}
                     type="button"
-                    className="group relative w-full overflow-hidden rounded-lg sm:rounded-xl bg-[#F7E7CE]/40 backdrop-blur-sm border border-[#A4BB8C]/30 shadow-lg hover:shadow-xl hover:border-[#B76E79]/50 transition-all duration-300"
+                    className="group relative w-full overflow-hidden rounded-lg sm:rounded-xl bg-[#F1D1D4]/40 backdrop-blur-sm border border-[#839772]/30 shadow-lg hover:shadow-xl hover:border-[#D9969F]/50 transition-all duration-300"
                     onClick={() => {
                       setSelectedImage(item)
                       setCurrentIndex(index)
@@ -213,7 +214,7 @@ export function Gallery() {
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
                     {/* Subtle glow on hover with motif colors */}
-                    <div className="absolute -inset-0.5 bg-gradient-to-br from-[#B76E79]/25 to-[#FCB8B5]/15 rounded-lg sm:rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" />
+                    <div className="absolute -inset-0.5 bg-gradient-to-br from-[#D9969F]/25 to-[#F1D1D4]/15 rounded-lg sm:rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" />
                     
                     <div className="relative aspect-[3/4] md:aspect-square overflow-hidden">
                       <img
@@ -225,11 +226,11 @@ export function Gallery() {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                       {/* Gradient overlay on hover with motif colors */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#B76E79]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#D9969F]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
                     
                     {/* Image counter badge with motif colors */}
-                    <div className="absolute top-2 right-2 bg-[#B76E79]/85 backdrop-blur-sm rounded-full px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/30">
+                    <div className="absolute top-2 right-2 bg-[#D9969F]/85 backdrop-blur-sm rounded-full px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/30">
                       <span className="text-xs font-medium text-white tracking-wide">
                         {index + 1}/{galleryItems.length}
                       </span>
@@ -417,7 +418,7 @@ export function Gallery() {
           href="/gallery"
           className="group inline-flex items-center gap-2 px-6 sm:px-8 md:px-10 lg:px-12 py-3 sm:py-3.5 md:py-4 rounded-lg sm:rounded-xl font-semibold sm:font-bold transition-all duration-300 uppercase tracking-wider text-xs sm:text-sm md:text-base whitespace-nowrap relative overflow-hidden border-2 backdrop-blur-sm"
           style={{
-            backgroundColor: "#B76E79",
+            backgroundColor: "#D9969F",
             borderColor: "rgba(247, 231, 206, 0.8)",
             color: "#FFFFFF",
             boxShadow: "0 4px 20px rgba(183, 110, 121, 0.35), 0 2px 6px rgba(0,0,0,0.25)",
@@ -434,7 +435,7 @@ export function Gallery() {
             e.currentTarget.style.boxShadow = "0 8px 30px rgba(183, 110, 121, 0.5), 0 4px 12px rgba(0,0,0,0.3)";
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = "#B76E79";
+            e.currentTarget.style.backgroundColor = "#D9969F";
             e.currentTarget.style.borderColor = "rgba(247, 231, 206, 0.8)";
             e.currentTarget.style.boxShadow = "0 4px 20px rgba(183, 110, 121, 0.35), 0 2px 6px rgba(0,0,0,0.25)";
           }}
@@ -453,11 +454,11 @@ export function Gallery() {
             <ChevronRight size={16} className="sm:w-5 sm:h-5 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
           </motion.div>
           <div 
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F7E7CE]/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700 transform -skew-x-12 -translate-x-full group-hover:translate-x-full"
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F1D1D4]/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700 transform -skew-x-12 -translate-x-full group-hover:translate-x-full"
           />
           {/* Pulsing glow effect */}
           <motion.div 
-            className="absolute inset-0 bg-[#B76E79]/20 rounded-lg sm:rounded-xl blur-xl -z-10"
+            className="absolute inset-0 bg-[#D9969F]/20 rounded-lg sm:rounded-xl blur-xl -z-10"
             animate={{
               opacity: [0.3, 0.6, 0.3],
               scale: [1, 1.1, 1],

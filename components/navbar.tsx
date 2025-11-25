@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo, useRef } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { siteConfig } from "@/content/site"
 import StaggeredMenu from "./StaggeredMenu"
 
@@ -79,35 +78,19 @@ export function Navbar() {
   return (
     <nav className={`sticky top-0 z-50 transition-all duration-700 ease-out ${
       isScrolled 
-        ? 'bg-[#DDD3CC] backdrop-blur-xl shadow-[0_8px_32px_0_rgba(221,211,204,0.5)] border-b border-[#EDD6AC]/40' 
-        : 'bg-[#DDD3CC]/95 backdrop-blur-lg border-b border-[#EDD6AC]/30'
+        ? 'bg-[#F4F3F1] backdrop-blur-xl shadow-[0_8px_32px_0_rgba(221,211,204,0.5)] border-b border-[#F4F3F1]/40' 
+        : 'bg-[#F4F3F1]/95 backdrop-blur-lg border-b border-[#F4F3F1]/30'
     }`}>
       {/* Elegant glow effect when scrolled */}
       {isScrolled && (
-        <div className="absolute inset-0 bg-gradient-to-r from-[#EDD6AC]/15 via-[#B28383]/10 to-[#EDD6AC]/15 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F4F3F1]/15 via-[#D9969F]/10 to-[#F4F3F1]/15 pointer-events-none" />
       )}
       {/* Subtle texture overlay for depth */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#B28383]/5 via-transparent to-[#B28383]/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#D9969F]/5 via-transparent to-[#D9969F]/5 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 relative">
         <div className="flex justify-between items-center h-14 sm:h-16 md:h-20">
-          <Link href="#home" className="flex-shrink-0 group relative z-10">
-            <div className="relative">
-              <Image
-                src="/monogram/monogram.png"
-                alt="Monogram"
-                width={36}
-                height={36}
-                className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 group-hover:scale-110 group-active:scale-105 transition-all duration-500 drop-shadow-[0_2px_10px_rgba(167,130,86,0.3)] group-hover:drop-shadow-[0_2px_15px_rgba(167,130,86,0.5)]"
-                style={{
-                  filter: 'invert(54%) sepia(18%) saturate(945%) hue-rotate(357deg) brightness(92%) contrast(87%)'
-                }}
-              />
-            </div>
-            
-            {/* Subtle background glow on hover */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#B28383]/0 via-[#EDD6AC]/15 to-[#B28383]/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10" />
-          </Link>
+          <div className="flex-shrink-0 h-full" aria-hidden />
 
           <div className="hidden md:flex gap-1 items-center">
             {navLinks.map((link) => {
@@ -118,20 +101,20 @@ export function Navbar() {
                   href={link.href}
               className={`px-3 lg:px-4 py-2 text-xs lg:text-sm font-medium rounded-lg transition-all duration-500 relative group drop-shadow-md ${
                     isActive 
-                      ? 'text-[#A78256] bg-gradient-to-br from-[#B28383]/35 via-[#EDD6AC]/25 to-[#B28383]/35 backdrop-blur-md shadow-[0_4px_15px_rgba(178,131,131,0.5)] border border-[#EDD6AC]/60' 
-                      : 'hover:text-[#A78256] hover:bg-gradient-to-br hover:from-[#B28383]/25 hover:via-[#EDD6AC]/15 hover:to-[#B28383]/25 hover:backdrop-blur-md hover:border hover:border-[#EDD6AC]/50 hover:shadow-lg text-[#A78256]/90 hover:scale-105 active:scale-95'
+                      ? 'text-[#364E3E] bg-gradient-to-br from-[#D9969F]/35 via-[#F4F3F1]/25 to-[#D9969F]/35 backdrop-blur-md shadow-[0_4px_15px_rgba(178,131,131,0.5)] border border-[#F4F3F1]/60' 
+                      : 'hover:text-[#364E3E] hover:bg-gradient-to-br hover:from-[#D9969F]/25 hover:via-[#F4F3F1]/15 hover:to-[#D9969F]/25 hover:backdrop-blur-md hover:border hover:border-[#F4F3F1]/50 hover:shadow-lg text-[#364E3E]/90 hover:scale-105 active:scale-95'
                   }`}
                 >
                   {link.label}
-                  <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#B28383] via-[#EDD6AC] to-[#B28383] transition-all duration-500 rounded-full ${
+                  <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#D9969F] via-[#F4F3F1] to-[#D9969F] transition-all duration-500 rounded-full ${
                     isActive ? 'w-full shadow-[0_0_8px_rgba(178,131,131,0.8)]' : 'w-0 group-hover:w-full group-hover:shadow-[0_0_6px_rgba(178,131,131,0.6)]'
                   }`} />
                   {/* Active indicator dot */}
                   {isActive && (
-                    <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#B28383] animate-pulse shadow-[0_0_6px_rgba(178,131,131,0.9)]" />
+                    <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#D9969F] animate-pulse shadow-[0_0_6px_rgba(178,131,131,0.9)]" />
                   )}
                   {/* Subtle accent on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#EDD6AC]/0 via-[#B28383]/10 to-[#EDD6AC]/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#F4F3F1]/0 via-[#D9969F]/10 to-[#F4F3F1]/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
                 </Link>
               )
             })}
@@ -140,18 +123,18 @@ export function Navbar() {
           <div className="md:hidden flex items-center h-full">
             {/* Decorative halo to improve tap target and visual affordance */}
             <div className="relative">
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-[#EDD6AC]/20 via-[#B28383]/15 to-transparent blur-md pointer-events-none" />
+              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-[#F4F3F1]/20 via-[#D9969F]/15 to-transparent blur-md pointer-events-none" />
               <StaggeredMenu
                 position="left"
                 items={menuItems}
                 socialItems={[]}
                 displaySocials={false}
                 displayItemNumbering={true}
-                menuButtonColor="#A78256"
-                openMenuButtonColor="#B28383"
+                menuButtonColor="#364E3E"
+                openMenuButtonColor="#D9969F"
                 changeMenuColorOnOpen={true}
-                colors={["#DDD3CC", "#B28383", "#EDD6AC", "#A78256", "#C2D3C3"]}
-                accentColor="#EDD6AC"
+                colors={["#F4F3F1", "#D9969F", "#F4F3F1", "#364E3E", "#F1D1D4"]}
+                accentColor="#F4F3F1"
                 isFixed={true}
                 onMenuOpen={() => {}}
                 onMenuClose={() => {}}

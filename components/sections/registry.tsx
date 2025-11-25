@@ -47,11 +47,11 @@ export function Registry() {
 
       <div className="relative z-10 text-center mb-6 sm:mb-8 md:mb-10 px-3 sm:px-4">
         <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
-          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#A78256]/40" />
-          <div className="w-1.5 h-1.5 bg-[#B28383]/60 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#C2D3C3]/60 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#B28383]/60 rounded-full" />
-          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#A78256]/40" />
+          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#364E3E]/40" />
+          <div className="w-1.5 h-1.5 bg-[#D9969F]/60 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#F1D1D4]/60 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#D9969F]/60 rounded-full" />
+          <div className="w-8 sm:w-12 md:w-16 h-px bg-[#364E3E]/40" />
         </div>
         
         <h2 className="imperial-script-regular text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-2 sm:mb-3 md:mb-4 drop-shadow-lg">
@@ -65,9 +65,9 @@ export function Registry() {
         </p>
         
         <div className="flex items-center justify-center gap-2 mt-3 sm:mt-4">
-          <div className="w-1.5 h-1.5 bg-[#B28383]/60 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#C2D3C3]/60 rounded-full" />
-          <div className="w-1.5 h-1.5 bg-[#B28383]/60 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#D9969F]/60 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#F1D1D4]/60 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-[#D9969F]/60 rounded-full" />
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export function Registry() {
 
           {activeDetails && (
             <div className="relative bg-white rounded-2xl border border-dashed border-[#CFAE9C]/60 p-5 sm:p-6 md:p-8 text-center">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-full shadow-sm border border-[#CFAE9C]/40 text-xs font-semibold tracking-[0.2em] text-[#A78256] uppercase">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-full shadow-sm border border-[#CFAE9C]/40 text-xs font-semibold tracking-[0.2em] text-[#364E3E] uppercase">
                 {activeDetails.label}
               </div>
               <div className="flex flex-col items-center gap-4">
@@ -113,7 +113,7 @@ export function Registry() {
                       className="object-contain p-4"
                     />
                   ) : (
-                    <span className="text-[#B28383] text-sm sm:text-base font-medium">
+                    <span className="text-[#D9969F] text-sm sm:text-base font-medium">
                       {activeDetails.label} QR Placeholder
                     </span>
                   )}

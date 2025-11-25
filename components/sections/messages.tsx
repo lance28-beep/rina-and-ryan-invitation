@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
+import { siteConfig } from "@/content/site"
 import MessageWallDisplay from "./message-wall-display"
 
 interface Message {
@@ -19,9 +20,11 @@ interface Message {
 interface MessageFormProps {
   onSuccess?: () => void
   onMessageSent?: () => void
+  brideName: string
+  groomName: string
 }
 
-function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
+function MessageForm({ onSuccess, onMessageSent, brideName, groomName }: MessageFormProps) {
   const formRef = useRef<HTMLFormElement>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
@@ -96,21 +99,21 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
       `}</style>
       
       {/* Decorative background elements */}
-      <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#C2D3C3]/30 rounded-full blur-sm animate-pulse"></div>
-      <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-[#EDD6AC]/25 rounded-full blur-md animate-pulse"></div>
+      <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#F1D1D4]/30 rounded-full blur-sm animate-pulse"></div>
+      <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-[#F4F3F1]/25 rounded-full blur-md animate-pulse"></div>
       
-      <Card className={`relative w-full border-2 border-[#A78256]/30 shadow-[0_12px_30px_rgba(167,130,86,0.15)] bg-white/60 backdrop-blur-md transition-all duration-500 group overflow-hidden rounded-2xl ${
-        isFocused ? 'scale-[1.01] border-[#A78256]/50 bg-white/65' : 'hover:bg-white/65'
+      <Card className={`relative w-full border-2 border-[#364E3E]/30 shadow-[0_12px_30px_rgba(167,130,86,0.15)] bg-white/60 backdrop-blur-md transition-all duration-500 group overflow-hidden rounded-2xl ${
+        isFocused ? 'scale-[1.01] border-[#364E3E]/50 bg-white/65' : 'hover:bg-white/65'
       } ${isSubmitted ? 'animate-bounce' : ''}`}>
         {/* Glass effect gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#EDD6AC]/20 via-white/10 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#F4F3F1]/20 via-white/10 to-transparent"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent"></div>
         
         {/* Frosted glass effect */}
         <div className="absolute inset-0 backdrop-blur-xl bg-gradient-to-br from-white/15 to-white/5"></div>
         
         {/* Animated shine effect */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#C2D3C3]/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F1D1D4]/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
         
         {/* Success animation overlay */}
         {isSubmitted && (
@@ -128,8 +131,8 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
           {/* Header with icon */}
           <div className="text-center mb-3 sm:mb-4 md:mb-5 lg:mb-6">
             <div className="relative inline-block mb-2 sm:mb-3 md:mb-4">
-              <div className="absolute inset-0 bg-[#EDD6AC]/40 rounded-full blur-lg scale-150"></div>
-              <div className="relative w-9 h-9 sm:w-11 sm:h-11 md:w-14 md:h-14 bg-[#A78256] rounded-full flex items-center justify-center mx-auto shadow-lg">
+              <div className="absolute inset-0 bg-[#F4F3F1]/40 rounded-full blur-lg scale-150"></div>
+              <div className="relative w-9 h-9 sm:w-11 sm:h-11 md:w-14 md:h-14 bg-[#364E3E] rounded-full flex items-center justify-center mx-auto shadow-lg">
                 <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 text-white" />
               </div>
             </div>
@@ -151,10 +154,10 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
             {/* Name Field */}
             <div className="space-y-1.5 sm:space-y-2 md:space-y-3">
               <label className="block text-xs sm:text-sm md:text-base font-medium text-foreground font-lora flex items-center gap-1.5 sm:gap-2">
-                <div className={`w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-gradient-to-br from-[#B28383]/25 to-[#EDD6AC]/15 rounded-full flex items-center justify-center transition-all duration-300 ${
-                  focusedField === 'name' ? 'scale-110 bg-[#C2D3C3]/40' : ''
+                <div className={`w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-gradient-to-br from-[#D9969F]/25 to-[#F4F3F1]/15 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  focusedField === 'name' ? 'scale-110 bg-[#F1D1D4]/40' : ''
                 }`}>
-                  <Heart className="h-2.5 w-2.5 sm:h-3 sm:w-3 md:h-4 md:w-4 text-[#A78256]" />
+                  <Heart className="h-2.5 w-2.5 sm:h-3 sm:w-3 md:h-4 md:w-4 text-[#364E3E]" />
                 </div>
                 Your Name
               </label>
@@ -169,8 +172,8 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                   placeholder="Full Name"
                   className={`message-form-input w-full border-2 rounded-xl py-2 sm:py-2.5 md:py-3 lg:py-3.5 px-3 sm:px-4 md:px-5 text-xs sm:text-sm md:text-base font-lora placeholder:italic transition-all duration-300 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md focus:shadow-lg ${
                     focusedField === 'name' 
-                      ? 'border-[#A78256] focus:border-[#A78256] focus:ring-4 focus:ring-[#A78256]/20 shadow-lg' 
-                      : 'border-[#C2D3C3]/40 hover:border-[#A78256]/40'
+                      ? 'border-[#364E3E] focus:border-[#364E3E] focus:ring-4 focus:ring-[#364E3E]/20 shadow-lg' 
+                      : 'border-[#F1D1D4]/40 hover:border-[#364E3E]/40'
                   }`}
                 />
                 {nameValue && (
@@ -185,10 +188,10 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
             <div className="space-y-1.5 sm:space-y-2 md:space-y-3">
               <div className="flex items-center justify-between">
                 <label className="block text-xs sm:text-sm md:text-base font-medium text-foreground font-lora flex items-center gap-1.5 sm:gap-2">
-                  <div className={`w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-gradient-to-br from-[#B28383]/25 to-[#EDD6AC]/15 rounded-full flex items-center justify-center transition-all duration-300 ${
-                    focusedField === 'message' ? 'scale-110 bg-[#C2D3C3]/40' : ''
+                  <div className={`w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-gradient-to-br from-[#D9969F]/25 to-[#F4F3F1]/15 rounded-full flex items-center justify-center transition-all duration-300 ${
+                    focusedField === 'message' ? 'scale-110 bg-[#F1D1D4]/40' : ''
                   }`}>
-                    <MessageCircle className="h-2.5 w-2.5 sm:h-3 sm:w-3 md:h-4 md:w-4 text-[#A78256]" />
+                    <MessageCircle className="h-2.5 w-2.5 sm:h-3 sm:w-3 md:h-4 md:w-4 text-[#364E3E]" />
                   </div>
                   Your Message
                 </label>
@@ -212,11 +215,11 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                   }}
                   onFocus={() => setFocusedField('message')}
                   onBlur={() => setFocusedField(null)}
-                  placeholder="Write a heartfelt message for Edlin Mae & Joshua Jose... Share your wishes, memories, or words of love that will be treasured forever 💕"
+                  placeholder={`Write a heartfelt message for ${brideName} & ${groomName}... Share your wishes, memories, or words of love that will be treasured forever 💕`}
                   className={`message-form-textarea w-full border-2 rounded-xl min-h-[80px] sm:min-h-[100px] md:min-h-[120px] text-xs sm:text-sm md:text-base font-lora placeholder:italic placeholder:leading-relaxed transition-all duration-300 resize-none bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md focus:shadow-lg py-2 sm:py-3 md:py-4 px-3 sm:px-4 md:px-5 ${
                     focusedField === 'message' 
-                      ? 'border-[#A78256] focus:border-[#A78256] focus:ring-4 focus:ring-[#A78256]/20 shadow-lg' 
-                      : 'border-[#C2D3C3]/40 hover:border-[#A78256]/40'
+                      ? 'border-[#364E3E] focus:border-[#364E3E] focus:ring-4 focus:ring-[#364E3E]/20 shadow-lg' 
+                      : 'border-[#F1D1D4]/40 hover:border-[#364E3E]/40'
                   }`}
                 />
                 {messageValue && (
@@ -231,9 +234,9 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
             <Button
               type="submit"
               disabled={isSubmitting || !nameValue.trim() || !messageValue.trim()}
-              className="w-full text-white py-2 sm:py-2.5 md:py-3 lg:py-3.5 px-4 sm:px-5 md:px-6 lg:px-7 rounded-xl text-xs sm:text-sm md:text-base font-lora font-semibold backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none relative overflow-hidden group border border-[#EDD6AC]/60"
+              className="w-full text-white py-2 sm:py-2.5 md:py-3 lg:py-3.5 px-4 sm:px-5 md:px-6 lg:px-7 rounded-xl text-xs sm:text-sm md:text-base font-lora font-semibold backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none relative overflow-hidden group border border-[#F4F3F1]/60"
               style={{ 
-                backgroundColor: "#A78256",
+                backgroundColor: "#364E3E",
                 boxShadow: "0 4px 18px rgba(167, 130, 86, 0.4)"
               }}
               onMouseEnter={(e) => {
@@ -243,7 +246,7 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                 }
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "#A78256";
+                e.currentTarget.style.backgroundColor = "#364E3E";
                 e.currentTarget.style.boxShadow = "0 4px 18px rgba(167, 130, 86, 0.4)";
               }}
             >
@@ -275,6 +278,8 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
 export function Messages() {
   const [messages, setMessages] = useState<Message[]>([])
   const [loading, setLoading] = useState(false)
+  const brideName = siteConfig.couple.bride
+  const groomName = siteConfig.couple.groom
 
   const fetchMessages = useCallback(() => {
     setLoading(true)
@@ -344,7 +349,7 @@ export function Messages() {
           </h2>
 
           <p className="text-xs sm:text-sm md:text-base text-white font-light max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
-            Leave a short note for Julaine and Cristopher. Every wish and memory helps build our keepsake wall.
+            Leave a short note for {brideName} and {groomName}. Every wish and memory helps build our keepsake wall.
           </p>
         </div>
 
@@ -352,15 +357,15 @@ export function Messages() {
         <div className="flex justify-center mb-4 sm:mb-6 md:mb-8 lg:mb-10">
           <div className="relative max-w-xl w-full">
             {/* Card halo */}
-            <div className="absolute -inset-3 bg-gradient-to-br from-[#B28383]/25 via-[#EDD6AC]/20 to-transparent rounded-3xl blur-2xl opacity-70" />
-            <div className="absolute -inset-1 bg-gradient-to-br from-[#A78256]/15 via-transparent to-transparent rounded-3xl blur-md opacity-80" />
-            <MessageForm onMessageSent={fetchMessages} />
+            <div className="absolute -inset-3 bg-gradient-to-br from-[#D9969F]/25 via-[#F4F3F1]/20 to-transparent rounded-3xl blur-2xl opacity-70" />
+            <div className="absolute -inset-1 bg-gradient-to-br from-[#364E3E]/15 via-transparent to-transparent rounded-3xl blur-md opacity-80" />
+            <MessageForm brideName={brideName} groomName={groomName} onMessageSent={fetchMessages} />
             {/* Corner sparkles */}
             {/* <div className="pointer-events-none">
-              <div className="absolute -top-1 -left-1 w-3 h-3 bg-[#BB8A3D] rounded-full blur-[2px] opacity-80" />
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#CDAC77] rounded-full blur-[2px] opacity-80" />
-              <div className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-[#CDAC77] rounded-full blur-[2px] opacity-70" />
-              <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#BB8A3D] rounded-full blur-[2px] opacity-70" />
+              <div className="absolute -top-1 -left-1 w-3 h-3 bg-[#D9969F] rounded-full blur-[2px] opacity-80" />
+              <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#F1D1D4] rounded-full blur-[2px] opacity-80" />
+              <div className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-[#F1D1D4] rounded-full blur-[2px] opacity-70" />
+              <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#D9969F] rounded-full blur-[2px] opacity-70" />
             </div> */}
           </div>
         </div>
@@ -369,12 +374,12 @@ export function Messages() {
         <div className="relative max-w-4xl mx-auto">
           <div className="text-center mb-4 sm:mb-6 md:mb-8">
             <div className="relative inline-block mb-3 sm:mb-4 md:mb-6">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#A78256]/35 to-[#B28383]/25 rounded-full blur-xl scale-150 animate-pulse"></div>
-              <div className="relative w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 bg-gradient-to-br from-[#A78256] via-[#B28383] to-[#C2D3C3] rounded-full flex items-center justify-center mx-auto shadow-lg hover:scale-110 transition-transform duration-300">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#364E3E]/35 to-[#D9969F]/25 rounded-full blur-xl scale-150 animate-pulse"></div>
+              <div className="relative w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 bg-gradient-to-br from-[#364E3E] via-[#D9969F] to-[#F1D1D4] rounded-full flex items-center justify-center mx-auto shadow-lg hover:scale-110 transition-transform duration-300">
                 <MessageCircle className="h-4 w-4 sm:h-6 sm:w-6 md:h-8 md:w-8 text-white" />
               </div>
               {/* Outer glow ring */}
-              <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-[#A78256]/20 via-[#B28383]/15 to-[#C2D3C3]/10 blur-md opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-[#364E3E]/20 via-[#D9969F]/15 to-[#F1D1D4]/10 blur-md opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
             </div>
             <h3 className="text-lg sm:text-xl md:text-2xl font-playfair font-bold text-white mb-1.5 sm:mb-2 md:mb-3">
               Messages from Loved Ones
