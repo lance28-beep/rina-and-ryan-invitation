@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://rina-and-ryan-invitation.vercel.app/desktop-background/couple (1).jpeg",
+        url: "https://rina-and-ryan-invitation.vercel.app/Couple_img/image.png",
         width: 1200,
         height: 630,
         alt: "Rina & Ryan Wedding Invitation - May 16, 2026",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     title: "Rina & Ryan Wedding Invitation",
     description:
       "You're invited to the wedding of Rina & Ryan on May 16, 2026. RSVP, explore the gallery, and leave a message! #RinaAndRyan2026",
-    images: ["https://rina-and-ryan-invitation.vercel.app/desktop-background/couple (1).jpeg"],
+    images: ["https://rina-and-ryan-invitation.vercel.app/Couple_img/image.png"],
     creator: "@rinaandryan",
   },
   robots: {
@@ -109,7 +109,7 @@ export const metadata: Metadata = {
           },
         },
       ],
-      image: ["https://rina-and-ryan-invitation.vercel.app/desktop-background/couple (1).jpeg"],
+      image: ["https://rina-and-ryan-invitation.vercel.app/Couple_img/image.png"],
       description:
         "You're invited to the wedding of Rina & Ryan on May 16, 2026 at the Minor Basilica & Diocesan Shrine Parish of St. Paul of the Cross in Marikina City. RSVP, read their love story, view the gallery, and leave a message for the couple.",
       organizer: {
